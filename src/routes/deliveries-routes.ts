@@ -8,5 +8,6 @@ const deliveriesController = new DeliveriesController()
 
 deliveriesRouter.use(ensureAuthenticated, verifyUserAuthorization(["sale"]))
 deliveriesRouter.post("/", deliveriesController.create)
+deliveriesRouter.get("/", deliveriesController.index)
 
 export { deliveriesRouter}
