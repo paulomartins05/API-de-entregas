@@ -10,7 +10,16 @@ deliviryLogsRouter.post(
   "/", 
   ensureAuthenticated,
   verifyUserAuthorization(["sale"]),
-  delivireisLogsController.create)
+  delivireisLogsController.create
+)
+
+deliviryLogsRouter.get(
+  "/:delivery_id/show", 
+  ensureAuthenticated,
+  verifyUserAuthorization(["sale", "customer"]),
+  delivireisLogsController.show
+)
+
 
 export { deliviryLogsRouter }
 
