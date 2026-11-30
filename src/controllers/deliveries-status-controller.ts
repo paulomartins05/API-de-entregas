@@ -24,6 +24,14 @@ export class DelivireisStatusController {
       },
     })
 
+
+    await prisma.deliveryLog.create({
+      data: {
+        deviveryId: id,
+        description: status
+      }
+    })
+
     return response.json()
 
   }

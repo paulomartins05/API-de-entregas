@@ -24,6 +24,10 @@ export class DelivireisLogsController{
       throw new AppError("change status to shipped")
     }
 
+    if(delivery.status === "delivered") {
+      throw new AppError("This order has already been delivered")
+    }
+
     await prisma.deliveryLog.create({
       data: {
         deviveryId: delivery_id,
@@ -42,7 +46,10 @@ export class DelivireisLogsController{
     const { delivery_id } = paramsSchema.parse(request.params)
 
     const delivery = await prisma.delivery.findUnique({
-      where: { id: delivery_id }
+      where: { id: delivery_id },
+      include: {
+        logs: true
+      }
     })
 
     if(request.user?.role === "customer" && request.user.id !== delivery?.userId) {
