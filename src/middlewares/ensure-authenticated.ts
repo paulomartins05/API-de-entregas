@@ -37,3 +37,5 @@ function ensureAuthenticated(
   }
 
 }
+
+export { ensureAuthenticated }
